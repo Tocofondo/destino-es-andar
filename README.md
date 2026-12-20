@@ -18,8 +18,7 @@ Abre en http://localhost:4321/destino-es-andar/ y se actualiza sola al guardar.
 ## Qué se edita
 - `src/config.js`: links de plataformas y redes, los temas del disco y la música de fondo
   (qué partes suenan, en qué orden, desde qué segundo, cuánto duran y los fundidos).
-- `src/fotos.js`: las fotos de El viaje de Totoro y cómo se acomodan.
-- `src/img/belgrano/`: fotos de Belgrano Oeste guardadas, por ahora sin usar.
+- `src/fotos.js`: las fotos de cada disco y cómo se acomodan.
 
 ## Dónde está cada cosa
 - `src/layouts/Pagina.astro`: lo que comparten las dos páginas.

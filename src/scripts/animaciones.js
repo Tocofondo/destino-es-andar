@@ -19,9 +19,9 @@ gsap.utils.toArray(".shot").forEach(el => {
 
 const mm = gsap.matchMedia();
 
-// Fotos: las angostas se mueven más que las anchas, da profundidad
+// Fotos de Totoro: las angostas se mueven más que las anchas, da profundidad
 mm.add("(min-width: 701px) and (prefers-reduced-motion: no-preference)", () => {
-  gsap.utils.toArray(".shot").forEach(el => {
+  gsap.utils.toArray(".photos.day .shot").forEach(el => {
     const k = el.classList.contains("sq") ? 0.08 : 0.04;
     const y = () => (innerHeight + el.offsetHeight) / 2 * k;
     gsap.fromTo(el, { y: () => -y() }, {

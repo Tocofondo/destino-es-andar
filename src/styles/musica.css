@@ -18,6 +18,5 @@
 @media(max-width:600px){
   .st{left:12px;bottom:12px}.st-main{min-height:44px;padding:4px 14px 4px 4px;gap:8px}.st-eq{width:34px;height:34px}
   .st{left:auto;right:12px}.st-main{padding:4px}.st-txt{display:none}.st-skip{width:40px;height:40px}
-  .hero{padding-bottom:110px}
 }
 @media(max-width:600px){.slot.docked .screen,.slot.docked .dockbar{bottom:84px}.slot.docked .dockbar{bottom:calc(84px + var(--dh,80px))}}

@@ -27,7 +27,7 @@ const { titulo, tituloRedes = titulo, descripcion, busqueda, portada, inicio, di
   <meta property="og:image" content={new URL(portada.src, Astro.site)}>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Archivo:wght@400;500;700&family=Young+Serif&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Archivo:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
 </head>
 <body class:list={{ "is-day": dia }}>
   <div class="fx" aria-hidden="true">{!dia && <div class="glow"></div>}<div class="grain"></div></div>

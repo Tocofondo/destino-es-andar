@@ -11,7 +11,6 @@
   --muted:#b9a9d6;
   --display:"Fraunces", Georgia, serif;
   --body:"Archivo", system-ui, sans-serif;
-  --stamp:"VT323", ui-monospace, monospace;
   --r:18px;
 }
 *{box-sizing:border-box;min-width:0}
