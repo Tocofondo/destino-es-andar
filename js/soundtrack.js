@@ -3,8 +3,9 @@
    sigue con la siguiente. Los cambios de zona hacen un fundido cruzado.
    Se configura en js/config.js → soundtrack. */
 {
-const S = (window.BANDA || {}).soundtrack || {};
-const temas = S.temas || [], partes = S.partes || [], zonas = S.zonas || {};
+const B = window.BANDA || {};
+const S = B.soundtrack || {};
+const temas = S.temas || B.totoro || [], partes = S.partes || [], zonas = S.zonas || {};
 if (temas.length && partes.length) {
 
 const $ = id => document.getElementById(id);
@@ -99,11 +100,10 @@ function hush() {
 function label() {
   if (!on) { $("stTitle").textContent = "Sonido apagado"; $("stPart").textContent = "Tocá para volver a escuchar"; return; }
   if (blocked) { $("stTitle").textContent = "Belgrano Oeste"; $("stPart").textContent = "Suena al primer toque en la página"; return; }
-  if (silent) { $("stTitle").textContent = "En pausa"; $("stPart").textContent = "Sonando en el reproductor"; return; }
+  if (silent) { $("stTitle").textContent = "En pausa"; $("stPart").textContent = "Tocá para seguir escuchando"; return; }
   const p = partes[cur] || {}, tema = temas[p.tema] || {};
-  const del = partes.filter(x => x.tema === p.tema);
   $("stTitle").textContent = tema.titulo || "Belgrano Oeste";
-  $("stPart").textContent = p.nombre || `Parte ${del.indexOf(p) + 1} de ${del.length}`;
+  $("stPart").textContent = p.nombre || (S.disco ? "De " + S.disco : "");
 }
 
 /* ── Zonas: dónde está la persona ── */
@@ -116,7 +116,7 @@ function zoneNow() {
   }
   if (z === "fotos" && shotZones.length) {
     let n = 0;
-    document.querySelectorAll(".shot").forEach((s, i) => { if (s.getBoundingClientRect().top < mid) n = i + 1; });
+    document.querySelectorAll("#fotos .shot").forEach((s, i) => { if (s.getBoundingClientRect().top < mid) n = i + 1; });
     let k = null;
     for (const [from, key] of shotZones) if (n >= from) k = key;
     if (k) z = k;
@@ -132,8 +132,10 @@ function onScroll() {
     zone = z;
     if (!on) return;
     if (z === "escuchar") return hush();
-    if (z in zonas && zonas[z] !== cur) playPart(zonas[z]);
-    else if (silent && z in zonas) playPart(zonas[z]);
+    if (!(z in zonas)) return;
+    // Si ese lugar pide el mismo tema que ya suena, no lo reinicia
+    const same = cur >= 0 && partes[zonas[z]].tema === partes[cur].tema;
+    if (silent || !same) playPart(zonas[z]);
   }, 350);
 }
 addEventListener("scroll", onScroll, { passive: true });
@@ -148,7 +150,11 @@ function tick() {
   if (on && !silent && !advancing && cur >= 0 && !d.el.paused) {
     const p = partes[cur];
     const end = p.hasta == null ? d.el.duration : p.hasta;
-    if (end && d.el.currentTime >= end - FADE) { advancing = true; playPart(cur + 1); }
+    const nx = partes[(cur + 1) % partes.length];
+    const seguido = nx.tema === p.tema && nx.desde === p.hasta;
+    // Parte siguiente del mismo tema: sigue de corrido, sin cortar
+    if (seguido && d.el.currentTime >= p.hasta) { cur = (cur + 1) % partes.length; d.part = cur; label(); }
+    else if (!seguido && end && d.el.currentTime >= end - FADE) { advancing = true; playPart(cur + 1); }
   }
   let lvl = 0, vals = [0, 0, 0, 0];
   if (on && !silent) {

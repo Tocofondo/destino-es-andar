@@ -24,6 +24,7 @@ const embedFor = { spotify: spotifyEmbed, youtube: youtubeEmbed };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem("dea-links") || "{}"); } catch (e) {}
 const links = { spotify: saved.spotify || C.spotify, youtube: saved.youtube || C.youtube };
+if ($("screen")) {
 let current = "spotify";
 
 function render() {
@@ -45,17 +46,6 @@ function render() {
 }
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { current = b.dataset.p; render(); }));
 
-$("paste").addEventListener("submit", e => {
-  e.preventDefault();
-  const v = $("link").value.trim();
-  const p = spotifyEmbed(v) ? "spotify" : youtubeEmbed(v) ? "youtube" : null;
-  if (!p) { $("msg").textContent = "No reconozco ese link. Probá con uno de Spotify o YouTube."; return; }
-  links[p] = v; current = p;
-  try { saved[p] = v; localStorage.setItem("dea-links", JSON.stringify(saved)); } catch (e) {}
-  $("msg").textContent = "";
-  $("link").value = "";
-  render();
-});
 render();
 
 /* ── Reproductor que te sigue por la página ──────────
@@ -80,72 +70,90 @@ addEventListener("blur", () => {
 $("follow").addEventListener("click", () => { follow = !follow; dock(); });
 $("dockClose").addEventListener("click", () => { follow = false; dock(); });
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", dock));
+}
 
-/* ── Book de fotos ─────────────────────────────────── */
-// c = columnas (de 12), mt = desplazamiento vertical, sq = foto cuadrada
-const book = [
-  { f: "f04", t: "Destello", full: true },
-  { f: "f01", t: "Guitarra y auriculares", c: "1 / span 7" },
-  { f: "n02", t: "Bajo en rojo", c: "9 / span 4", mt: "18%", sq: true },
-  { f: "n07", t: "Piano", c: "2 / span 4", sq: true },
-  { f: "f03", t: "La toma", c: "7 / span 6", mt: "12%" },
-  { f: "f05", t: "La sala", c: "2 / span 10" },
-  { f: "n01", t: "Teclados", c: "1 / span 5", sq: true },
-  { f: "n05", t: "Bajo", c: "7 / span 5", mt: "22%", sq: true },
-  { f: "f02", t: "Ensayo", c: "1 / span 8" },
-  { f: "n09", t: "Entre teclas", c: "9 / span 4", mt: "30%", sq: true },
-  { f: "f06", t: "Brindis", c: "3 / span 8" },
-  { f: "n04", t: "Azul", c: "1 / span 5", sq: true },
-  { f: "f07", t: "Descanso", c: "6 / span 7", mt: "14%" },
-  { f: "n03", t: "Manos", c: "2 / span 4", sq: true },
-  { f: "f09", t: "Mate", c: "7 / span 6", mt: "8%" },
-  { f: "f11", t: "Batería", c: "1 / span 7" },
-  { f: "n08", t: "Pausa", c: "9 / span 4", mt: "16%", sq: true },
-  { f: "f08", t: "Risas", c: "2 / span 10" },
-  { f: "n06", t: "Sintetizador", c: "1 / span 4", sq: true },
-  { f: "f10", t: "Ventana", c: "6 / span 7", mt: "10%" },
-  { f: "n10", t: "Luces", c: "2 / span 4", sq: true },
-  { f: "n12", t: "El cuarto", c: "8 / span 4", mt: "20%", sq: true },
-  { f: "f12", t: "Teclado", c: "1 / span 6" },
-  { f: "n13", t: "Noche", c: "8 / span 5", mt: "12%", sq: true },
-  { f: "n14", t: "Último acorde", c: "3 / span 8", sq: true },
-  { f: "hero", t: "Láser", full: true }
-];
+/* ── Books de fotos ───────────────────────────────── */
+// c = columnas (de 12), mt = desplazamiento vertical, sq = foto angosta
+const BOOKS = {
+  book: [
+    { f: "f04", t: "", full: true },
+    { f: "f01", t: "", c: "1 / span 7" },
+    { f: "n02", t: "", c: "9 / span 4", mt: "", sq: true },
+    { f: "n07", t: "", c: "2 / span 4", sq: true },
+    { f: "f03", t: "", c: "7 / span 6", mt: "" },
+    { f: "f05", t: "", c: "2 / span 10" },
+    { f: "n01", t: "", c: "1 / span 5", sq: true },
+    { f: "n05", t: "", c: "7 / span 5", mt: "", sq: true },
+    { f: "f02", t: "", c: "1 / span 8" },
+    { f: "n09", t: "", c: "9 / span 4", mt: "", sq: true },
+    { f: "f06", t: "", c: "3 / span 8" },
+    { f: "n04", t: "", c: "1 / span 5", sq: true },
+    { f: "f07", t: "", c: "6 / span 7", mt: "" },
+    { f: "n03", t: "", c: "2 / span 4", sq: true },
+    { f: "f09", t: "", c: "7 / span 6", mt: "" },
+    { f: "f11", t: "", c: "1 / span 7" },
+    { f: "n08", t: "", c: "9 / span 4", mt: "", sq: true },
+    { f: "f08", t: "", c: "2 / span 10" },
+    { f: "n06", t: "", c: "1 / span 4", sq: true },
+    { f: "f10", t: "", c: "6 / span 7", mt: "" },
+    { f: "n10", t: "", c: "2 / span 4", sq: true },
+    { f: "n12", t: "", c: "8 / span 4", mt: "", sq: true },
+    { f: "f12", t: "", c: "1 / span 6" },
+    { f: "n13", t: "", c: "8 / span 5", mt: "", sq: true },
+    { f: "n14", t: "", c: "3 / span 8", sq: true },
+    { f: "hero", t: "", full: true }
+  ],
+  book2: [
+    { f: "t10", t: "Destino en la terraza mirando el horizonte", full: true },
+    { f: "t01", t: "", c: "1 / span 7" },
+    { f: "t05", t: "Martu", c: "9 / span 4", mt: "14%", sq: true },
+    { f: "t09", t: "Martin", c: "2 / span 4", sq: true },
+    { f: "t02", t: "", c: "7 / span 6", mt: "16%" },
+    { f: "t04", t: "Facu y Martin", c: "1 / span 5", sq: true },
+    { f: "t07", t: "Martu", c: "7 / span 4", mt: "10%", sq: true },
+    { f: "t03", t: "", c: "2 / span 10" },
+    { f: "t08", t: "Facu", c: "1 / span 4", sq: true },
+    { f: "t06", t: "Martin", c: "7 / span 5", mt: "18%", sq: true },
+    { f: "totoro-cover", t: "El viaje de Totoro", c: "3 / span 6", sq: true }
+  ]
+};
 const pad = n => String(n).padStart(2, "0");
-$("book").innerHTML = book.map((p, i) => `
-  <button class="shot${p.full ? " full" : ""}${p.sq ? " sq" : ""}" data-i="${i}"
-    style="${p.c ? `--c:${p.c};` : ""}${p.mt ? `--mt:${p.mt};` : ""}" aria-label="Ver foto: ${esc(p.t)}">
-    <span class="pic"><img src="img/${p.f}.jpg" alt="${esc(p.t)}" loading="lazy" decoding="async"></span>
-    <span class="cap"><span>${esc(p.t)}</span><i>${pad(i + 1)}</i></span>
-  </button>`).join("");
-$("cAll").textContent = pad(book.length);
-const shots = [...document.querySelectorAll(".shot")];
+const books = [];
+for (const [id, list] of Object.entries(BOOKS)) {
+  const el = $(id);
+  if (!el) continue;
+  el.innerHTML = list.map((p, i) => `
+    <button class="shot${p.full ? " full" : ""}${p.sq ? " sq" : ""}" data-i="${i}"
+      style="${p.c ? `--c:${p.c};` : ""}${p.mt ? `--mt:${p.mt};` : ""}" aria-label="Ver foto ${i + 1}${p.t ? ": " + esc(p.t) : ""}">
+      <span class="pic"><img src="img/${p.f}.jpg" alt="${esc(p.t || "Foto de Destino es andar")}" loading="lazy" decoding="async"></span>
+    </button>`).join("");
+  const sec = el.closest("section");
+  const counter = sec.querySelector(".counter");
+  if (counter) counter.querySelector("[data-all]").textContent = pad(list.length);
+  const shots = [...el.querySelectorAll(".shot")];
+  books.push({ list, shots, now: counter && counter.querySelector("[data-now]") });
+  shots.forEach(s => s.addEventListener("click", () => openLb(list, +s.dataset.i)));
+}
+const shots = books.flatMap(b => b.shots);
 
 /* ── Lightbox ── */
 const lb = $("lightbox");
-let lbi = 0;
-function openLb(i) {
-  lbi = (i + book.length) % book.length;
-  $("lbImg").src = `img/${book[lbi].f}.jpg`;
-  $("lbImg").alt = book[lbi].t;
+let lbi = 0, lbList = [];
+function openLb(list, i) {
+  lbList = list;
+  lbi = (i + list.length) % list.length;
+  $("lbImg").src = `img/${list[lbi].f}.jpg`;
+  $("lbImg").alt = list[lbi].t || "Foto de Destino es andar";
   if (!lb.open) lb.showModal();
 }
-shots.forEach(s => s.addEventListener("click", () => openLb(+s.dataset.i)));
 $("lbClose").addEventListener("click", () => lb.close());
-$("lbPrev").addEventListener("click", () => openLb(lbi - 1));
-$("lbNext").addEventListener("click", () => openLb(lbi + 1));
+$("lbPrev").addEventListener("click", () => openLb(lbList, lbi - 1));
+$("lbNext").addEventListener("click", () => openLb(lbList, lbi + 1));
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 lb.addEventListener("keydown", e => {
-  if (e.key === "ArrowLeft") openLb(lbi - 1);
-  if (e.key === "ArrowRight") openLb(lbi + 1);
+  if (e.key === "ArrowLeft") openLb(lbList, lbi - 1);
+  if (e.key === "ArrowRight") openLb(lbList, lbi + 1);
 });
-
-/* ── Banda ── */
-$("members").innerHTML = (C.banda || []).map(m => `
-  <figure class="member reveal">
-    <img src="${esc(m.foto)}" alt="${esc(m.nombre || m.rol)}" loading="lazy">
-    <figcaption>${m.nombre ? `<b>${esc(m.nombre)}</b>` : ""}<span>${esc(m.rol)}</span></figcaption>
-  </figure>`).join("");
 
 /* ── Redes ── */
 const icons = {
@@ -159,14 +167,20 @@ const names = { linktree: "Linktree", spotify: "Spotify", youtube: "YouTube", in
 const redes = { ...(C.redes || {}) };
 if (!redes.spotify && links.spotify) redes.spotify = links.spotify;
 if (!redes.youtube && links.youtube) redes.youtube = links.youtube;
-$("links").innerHTML = Object.entries(redes).filter(([, u]) => u).map(([k, u]) =>
+if ($("links")) $("links").innerHTML = Object.entries(redes).filter(([, u]) => u).map(([k, u]) =>
   `<a href="${esc(u)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k] || ""}</svg>${esc(names[k] || k)}</a>`).join("");
 
 /* ── Aparición al hacer scroll ── */
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
 }), { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
-document.querySelectorAll(".reveal, .shot, .record").forEach(el => io.observe(el));
+document.querySelectorAll(".reveal, .record").forEach(el => io.observe(el));
+
+// Fotos de los books: aparecen difuminadas al entrar y se desvanecen al irse (bajando y subiendo)
+const ioShots = new IntersectionObserver(es => es.forEach(e => {
+  e.target.classList.toggle("in", e.isIntersecting);
+}), { threshold: 0.12, rootMargin: "-6% 0px -6% 0px" });
+shots.forEach(el => ioShots.observe(el));
 
 /* ── Scroll: nav, contador y parallax del book ── */
 const nav = document.querySelector(".nav");
@@ -175,23 +189,25 @@ function onScroll() {
   ticking = false;
   nav.classList.toggle("solid", scrollY > 40);
   const vh = innerHeight;
-  let now = 0;
-  shots.forEach((s, i) => {
-    const r = s.getBoundingClientRect();
-    if (r.top < vh * 0.6) now = i + 1;
-    if (!calm && innerWidth > 700 && r.bottom > -200 && r.top < vh + 200) {
-      const k = s.classList.contains("sq") ? 0.08 : 0.04;
-      s.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -k).toFixed(1) + "px");
-    }
-  });
-  $("cNow").textContent = pad(Math.max(1, now));
+  for (const bk of books) {
+    let now = 0;
+    bk.shots.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      if (r.top < vh * 0.6) now = i + 1;
+      if (!calm && innerWidth > 700 && r.bottom > -200 && r.top < vh + 200) {
+        const k = s.classList.contains("sq") ? 0.08 : 0.04;
+        s.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -k).toFixed(1) + "px");
+      }
+    });
+    if (bk.now) bk.now.textContent = pad(Math.max(1, now));
+  }
 }
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 
 /* ── Glow que sigue al cursor ── */
 const glow = document.querySelector(".glow");
-if (matchMedia("(pointer: fine)").matches && !calm) {
+if (!glow) {} else if (matchMedia("(pointer: fine)").matches && !calm) {
   addEventListener("pointermove", e => {
     glow.style.setProperty("--x", e.clientX + "px");
     glow.style.setProperty("--y", e.clientY + "px");

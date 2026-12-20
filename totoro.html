@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destino es andar · El viaje de Totoro</title>
+<meta name="claude:search" content="Página del primer disco de la banda Destino es andar, El viaje de Totoro. Estética de día en un jardín, con tablero de ajedrez rosa y amarillo, cielo y sol. Tiene un reproductor con los cinco temas del disco, un book de fotos que se revela al bajar y los links para escucharlo en Spotify y YouTube.">
+<meta name="description" content="El viaje de Totoro, el primer disco de Destino es andar. Escuchalo completo.">
+<meta property="og:title" content="El viaje de Totoro · Destino es andar">
+<meta property="og:description" content="El viaje de Totoro y Belgrano Oeste.">
+<meta property="og:image" content="img/totoro-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Archivo:wght@400;500;700&family=Young+Serif&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-day">
+
+<div class="fx" aria-hidden="true"><div class="grain"></div></div>
+
+<header class="nav">
+  <a class="brand" href="totoro.html">Destino es andar</a>
+  <nav>
+    <a class="to-belgrano" href="index.html">Belgrano Oeste<span class="opt"> · nuevo</span></a>
+    <a href="#totoro">El disco</a>
+    <a href="#totoro-fotos">Fotos</a>
+    <a href="#escuchar">Escuchar</a>
+    <a href="#redes">Redes</a>
+  </nav>
+</header>
+
+<main>
+<section class="totoro day" id="totoro">
+  <div class="checker" aria-hidden="true"></div>
+  <div class="wrap totoro-grid">
+    <figure class="polaroid reveal">
+      <img src="img/totoro-cover.jpg" alt="Tapa de El viaje de Totoro: la banda jugando al ajedrez bajo un paraguas en el jardín">
+      <figcaption>El viaje de Totoro</figcaption>
+    </figure>
+    <div class="totoro-text reveal">
+      <p class="kicker">Primer disco · 5 temas</p>
+      <h2 class="t-title">El viaje de Totoro</h2>
+      <div class="album" id="album">
+        <button class="play-all" id="playAll" type="button">
+          <span class="pi" aria-hidden="true"></span><span id="playAllTxt">Escuchar el disco</span>
+        </button>
+        <ol class="tracks" id="tracks"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="photos day" id="totoro-fotos">
+  <div class="wrap book-head reveal">
+    <p class="kicker">El viaje de Totoro</p>
+    <h2 class="t-title">Fotos</h2>
+  </div>
+  <div class="counter" aria-hidden="true"><b data-now>01</b><span>/</span><span data-all>00</span></div>
+  <div class="wrap book" id="book2" data-flash="day"></div>
+  <div class="checker bottom" aria-hidden="true"></div>
+</section>
+
+<!-- ═════════ ESCUCHAR EN PLATAFORMAS ═════════ -->
+<section class="listen" id="escuchar">
+  <div class="wrap">
+    <div class="listen-head reveal">
+      <h2>Escuchar</h2>
+      <p>El viaje de Totoro en Spotify y YouTube.</p>
+    </div>
+
+    <div class="player reveal">
+      <div class="tabs" role="tablist" aria-label="Plataforma">
+        <button role="tab" id="tab-spotify" aria-selected="true" data-p="spotify">Spotify</button>
+        <button role="tab" id="tab-youtube" aria-selected="false" data-p="youtube">YouTube</button>
+      </div>
+
+      <div class="slot" id="slot">
+        <div class="screen" id="screen" role="tabpanel"></div>
+        <div class="dockbar" id="dockbar">
+          <span>Sonando · El viaje de Totoro</span>
+          <a href="#escuchar" id="dockBack">Ver reproductor</a>
+          <button id="dockClose" aria-label="Dejar de seguirme">✕</button>
+        </div>
+      </div>
+      <button class="btn ghost follow" id="follow" type="button">Seguir escuchando mientras navego</button>
+
+
+      <div class="outlinks" id="outlinks"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="bridge back" id="siguiente">
+  <div class="wrap bridge-in reveal">
+    <img src="img/cover.jpg" alt="Arte de Belgrano Oeste" loading="lazy">
+    <div>
+      <p class="kicker">Próximo disco</p>
+      <h2>Belgrano Oeste</h2>
+      <div class="cta"><a class="btn" href="index.html">Ir a Belgrano Oeste</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="social" id="redes">
+  <div class="blobs small" aria-hidden="true"><span class="b1"></span><span class="b2"></span></div>
+  <div class="wrap reveal">
+    <h2>Redes</h2>
+    <div class="links" id="links"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Destino es andar · El viaje de Totoro · Belgrano Oeste</span>
+    <a href="https://linktr.ee/destinoesandar" target="_blank" rel="noopener">linktr.ee/destinoesandar</a>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<dialog class="lightbox" id="lightbox">
+  <button class="close" id="lbClose" aria-label="Cerrar">✕</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Foto anterior">←</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav next" id="lbNext" aria-label="Foto siguiente">→</button>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/album.js"></script>
+</body>
+</html>

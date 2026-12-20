@@ -1,22 +1,20 @@
-# Destino es andar · Belgrano Oeste
+# Destino es andar
 
-Web estática (solo front): HTML + CSS + JS, sin instalar nada.
+Web estática (HTML + CSS + JS), publicada con GitHub Pages.
 
-## Cómo verla
-Abrí `index.html` en el navegador. Para que los reproductores de Spotify y YouTube
-funcionen bien conviene servirla (ej: `npx serve .`) o subirla a un hosting.
+- `index.html`: Belgrano Oeste (próximo disco). De noche, con música que cambia según la sección.
+- `totoro.html`: El viaje de Totoro (primer disco). De día, con el reproductor del disco completo.
 
-## Cargar la música
-Editá `js/config.js` y pegá los links de Spotify y YouTube (artista, álbum, canción,
-playlist o video). La página los convierte sola en reproductores.
-También podés completar redes (Instagram, TikTok…) y los nombres de la banda.
+## Qué se edita
+Todo en `js/config.js`:
+- `spotify` / `youtube`: links del reproductor de plataformas.
+- `redes`: Linktree, Spotify, YouTube, Instagram, TikTok (los vacíos no se muestran).
+- `totoro`: los temas de El viaje de Totoro (archivos en `audio/`).
+- `soundtrack`: la música de Belgrano Oeste. Por ahora usa los temas de Totoro;
+  cuando Belgrano Oeste tenga audio, se carga su lista en `temas` y se ajustan
+  `partes` y `zonas` (qué parte suena en cada lugar de la página).
 
-## Publicarla gratis
-Arrastrá la carpeta a https://app.netlify.com/drop, o subila a GitHub Pages / Vercel.
-
-## Estructura
-- `index.html` — la página
-- `css/style.css` — estilos y animaciones
-- `js/config.js` — links y datos de la banda (lo único que tenés que editar)
-- `js/main.js` — reproductor, book de fotos, animaciones
-- `img/` — fotos optimizadas
+## Música automática
+Los navegadores no dejan que una web suene sola sin interacción: la página
+intenta sonar al cargar y, si se lo bloquean, arranca con el primer toque,
+clic o tecla en cualquier parte.
