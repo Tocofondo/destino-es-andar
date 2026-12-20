@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destino es andar · Belgrano Oeste</title>
+<meta name="claude:search" content="Sitio de presentación de la banda Destino es andar y su primer disco, Belgrano Oeste. Fondo violeta nocturno con fotos analógicas de estudio, destellos tipo light leak, formas líquidas animadas y grano de película. Incluye un reproductor para escuchar en Spotify o YouTube, una galería de fotos en tira de película y links a redes.">
+<meta name="description" content="Destino es andar presenta su primer disco: Belgrano Oeste. Escuchalo en Spotify y YouTube.">
+<meta property="og:title" content="Destino es andar · Belgrano Oeste">
+<meta property="og:description" content="Primer disco de Destino es andar.">
+<meta property="og:image" content="img/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Archivo:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Filtro SVG: deformación líquida del título -->
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="liquid">
+    <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.008 0.014" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="fx" aria-hidden="true"><div class="glow"></div><div class="grain"></div></div>
+
+<header class="nav">
+  <a class="brand" href="#inicio">Destino es andar</a>
+  <nav>
+    <a href="#disco">Disco</a>
+    <a href="#escuchar">Escuchar</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#banda">Banda</a>
+    <a href="#redes">Redes</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="blobs" aria-hidden="true">
+    <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
+  </div>
+  <div class="leak" aria-hidden="true"></div>
+
+  <figure class="hero-photo">
+    <img src="img/hero.jpg" alt="Integrante de la banda bajo luces láser verdes en el estudio" fetchpriority="high">
+    <figcaption class="stamp">'26 11 07</figcaption>
+  </figure>
+
+  <div class="hero-text">
+    <p class="kicker">Destino es andar · primer disco</p>
+    <h1 class="title" aria-label="Belgrano Oeste">
+      <span class="line">Belgrano</span>
+      <span class="line">Oeste</span>
+    </h1>
+    <p class="lede">Grabado entre teclados, mate y luces de colores. Un disco para escuchar en movimiento.</p>
+    <div class="cta">
+      <a class="btn" href="#escuchar">Escuchar ahora</a>
+      <a class="btn ghost" href="https://linktr.ee/destinoesandar" target="_blank" rel="noopener">Todos los links</a>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#disco" aria-label="Bajar">↓</a>
+</section>
+
+<!-- MARQUESINA -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Belgrano Oeste</span><i>✺</i><span>Destino es andar</span><i>✺</i>
+    <span>Belgrano Oeste</span><i>✺</i><span>Destino es andar</span><i>✺</i>
+    <span>Belgrano Oeste</span><i>✺</i><span>Destino es andar</span><i>✺</i>
+  </div>
+</div>
+
+<!-- DISCO -->
+<section class="disco" id="disco">
+  <div class="wrap disco-grid">
+    <div class="record reveal">
+      <div class="vinyl" aria-hidden="true"><span></span></div>
+      <div class="sleeve">
+        <img src="img/cover.jpg" alt="Pintura con un ojo y un pueblo junto al mar, arte del disco">
+        <span class="sleeve-title">Belgrano<br>Oeste</span>
+      </div>
+    </div>
+    <div class="disco-text reveal">
+      <p class="kicker">El disco</p>
+      <h2>Un primer disco hecho a mano, en un estudio chiquito y con la puerta abierta.</h2>
+      <p>Belgrano Oeste es el debut de <strong>Destino es andar</strong>. Teclados, bajo, guitarras y batería grabados en vivo, con la calidez de lo analógico y el brillo de las noches largas de ensayo.</p>
+      <p>El destino no es llegar: es andar. Subite.</p>
+      <div class="cta">
+        <a class="btn" href="#escuchar">Ir al reproductor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESCUCHAR -->
+<section class="listen" id="escuchar">
+  <div class="wrap">
+    <div class="listen-head reveal">
+      <h2>Escuchar</h2>
+      <p>Dale play y seguí recorriendo: el disco te acompaña por toda la página.</p>
+    </div>
+
+    <div class="player reveal">
+      <div class="tabs" role="tablist" aria-label="Plataforma">
+        <button role="tab" id="tab-spotify" aria-selected="true" data-p="spotify">Spotify</button>
+        <button role="tab" id="tab-youtube" aria-selected="false" data-p="youtube">YouTube</button>
+      </div>
+
+      <div class="slot" id="slot">
+        <div class="screen" id="screen" role="tabpanel"></div>
+        <div class="dockbar" id="dockbar">
+          <span>Sonando · Belgrano Oeste</span>
+          <a href="#escuchar" id="dockBack">Ver reproductor</a>
+          <button id="dockClose" aria-label="Dejar de seguirme">✕</button>
+        </div>
+      </div>
+      <button class="btn ghost follow" id="follow" type="button">Seguir escuchando mientras navego</button>
+
+      <form class="paste" id="paste">
+        <label for="link">¿Tenés otro link? Pegalo acá y suena</label>
+        <div class="row">
+          <input id="link" name="link" type="url" placeholder="https://open.spotify.com/… o https://youtu.be/…" autocomplete="off">
+          <button class="btn" type="submit">Cargar</button>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+
+      <div class="outlinks" id="outlinks"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOTOS -->
+<section class="photos" id="fotos">
+  <div class="blobs small" aria-hidden="true"><span class="b1"></span><span class="b3"></span></div>
+  <div class="wrap book-head reveal">
+    <p class="kicker">Book</p>
+    <h2>Noches de estudio</h2>
+    <p>Bajá despacio: las fotos se revelan como en el cuarto oscuro.</p>
+  </div>
+  <div class="counter" id="counter" aria-hidden="true"><b id="cNow">01</b><span>/</span><span id="cAll">00</span></div>
+  <div class="wrap book" id="book"></div>
+</section>
+
+<!-- BANDA -->
+<section class="band" id="banda">
+  <div class="wrap">
+    <h2 class="reveal">La banda</h2>
+    <div class="members" id="members"></div>
+  </div>
+</section>
+
+<!-- REDES -->
+<section class="social" id="redes">
+  <div class="blobs small" aria-hidden="true"><span class="b1"></span><span class="b2"></span></div>
+  <div class="wrap reveal">
+    <h2>Seguí andando con nosotros</h2>
+    <div class="links" id="links"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Destino es andar · Belgrano Oeste</span>
+    <a href="https://linktr.ee/destinoesandar" target="_blank" rel="noopener">linktr.ee/destinoesandar</a>
+  </div>
+</footer>
+
+<!-- Banda sonora del recorrido -->
+<div class="st" id="st" hidden>
+  <button class="st-main" id="stMain" type="button" aria-pressed="false">
+    <span class="st-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="st-txt"><b id="stTitle">Recorrer con sonido</b><small id="stPart">Cada lugar tiene su parte</small></span>
+  </button>
+  <button class="st-skip" id="stSkip" type="button" aria-label="Siguiente parte" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM17 5h2v14h-2z"/></svg>
+  </button>
+</div>
+
+<!-- Lightbox -->
+<dialog class="lightbox" id="lightbox">
+  <button class="close" id="lbClose" aria-label="Cerrar">✕</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Foto anterior">←</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav next" id="lbNext" aria-label="Foto siguiente">→</button>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/soundtrack.js"></script>
+</body>
+</html>
