@@ -22,6 +22,19 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run build
+      # Conserva los estilos y scripts de las versiones anteriores: quien tenga la página
+      # vieja guardada en el navegador (hasta 10 minutos) los sigue encontrando.
+      - uses: actions/cache@v6
+        with:
+          path: anteriores
+          key: anteriores-${{ github.run_id }}
+          restore-keys: anteriores-
+      - run: |
+          mkdir -p anteriores
+          find anteriores -type f -mtime +30 -delete
+          cp dist/_astro/*.js anteriores/
+          cp dist/_astro/*.css anteriores/ 2>/dev/null || true
+          cp anteriores/* dist/_astro/
       - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
       - id: pages
