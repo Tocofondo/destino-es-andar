@@ -55,10 +55,10 @@ export const musica = {
   baja: 3,
   pausa: 0.4,
   partes: [
-    { tema: 0, desde: 67,  dura: 25 }, // Me mantiene viva
-    { tema: 1, desde: 125, dura: 25 }, // Callejón sin salida
-    { tema: 2, desde: 163, dura: 25 }, // Espacio tiempo
-    { tema: 3, desde: 157, dura: 25 }, // Bastante despierto
-    { tema: 4, desde: 176, dura: 25 }  // El destino es andar
+    { tema: 0, desde: 62.8,  dura: 25 },   // Me mantiene viva
+    { tema: 1, desde: 62.2,  dura: 25 },   // Callejón sin salida
+    { tema: 2, desde: 163,   dura: 25 },   // Espacio tiempo
+    { tema: 3, desde: 91.9,  dura: 25.6 }, // Bastante despierto
+    { tema: 4, desde: 102.6, dura: 25 }    // El destino es andar
   ]
 };
