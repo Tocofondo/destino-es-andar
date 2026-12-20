@@ -3,6 +3,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
+document.documentElement.classList.add("listo"); // ver el final de "Aparición" en animaciones.css
 
 // Menú: fondo sólido apenas se baja
 ScrollTrigger.create({ start: 40, end: "max", toggleClass: { targets: ".nav", className: "solid" } });
