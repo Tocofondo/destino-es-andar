@@ -37,44 +37,25 @@ window.BANDA = {
   ],
 
   /*
-    BANDA SONORA DE BELGRANO OESTE (index.html)
-    Cada zona de la página arranca en una parte de un tema; cuando la parte
-    termina, sigue sola con la siguiente de la lista (el tema continúa y
-    después pasa al próximo).
+    MÚSICA DE FONDO (suena sola en las dos páginas)
+    Pasa por los temas en orden: un fragmento de cada uno durante "segundos"
+    y cambia al siguiente con un fundido de "fundido" segundos. Al terminar,
+    vuelve a empezar.
     - temas: null = usa los de El viaje de Totoro. Cuando Belgrano Oeste
       tenga audio, se pone acá su lista (igual que "totoro").
-    - partes: en orden; desde/hasta en segundos (hasta: null = hasta el final)
-    - zonas: número de parte (contando desde 0) que suena al llegar a cada lugar.
-      "fotos-10" = desde la foto 10 del book.
+    - partes: desde qué segundo suena cada tema (la parte más fuerte).
   */
   soundtrack: {
     disco: "El viaje de Totoro",
     temas: null,
+    segundos: 25,
+    fundido: 6,
     partes: [
-      { tema: 0, desde: 0,   hasta: 58 },   // 0  Me mantiene viva · intro
-      { tema: 0, desde: 58,  hasta: 150 },  // 1
-      { tema: 0, desde: 150, hasta: null }, // 2
-      { tema: 1, desde: 0,   hasta: 15 },   // 3  Callejón sin salida
-      { tema: 1, desde: 15,  hasta: 130 },  // 4
-      { tema: 1, desde: 130, hasta: null }, // 5
-      { tema: 2, desde: 0,   hasta: 27 },   // 6  Espacio tiempo
-      { tema: 2, desde: 27,  hasta: 163 },  // 7
-      { tema: 2, desde: 163, hasta: null }, // 8
-      { tema: 3, desde: 0,   hasta: 14 },   // 9  Bastante despierto
-      { tema: 3, desde: 14,  hasta: 157 },  // 10
-      { tema: 3, desde: 157, hasta: null }, // 11
-      { tema: 4, desde: 0,   hasta: 21 },   // 12 El destino es andar
-      { tema: 4, desde: 21,  hasta: 176 },  // 13
-      { tema: 4, desde: 176, hasta: null }  // 14
-    ],
-    zonas: {
-      inicio:     0,  // portada        → 1 Me mantiene viva
-      disco:      3,  // el disco       → 2 Callejón sin salida
-      "fotos-1":  6,  // book, foto 1   → 3 Espacio tiempo
-      "fotos-10": 9,  // book, foto 10  → 4 Bastante despierto
-      "fotos-19": 12, // book, foto 19  → 5 El destino es andar (sigue en el puente y Redes)
-      anterior:   12,
-      redes:      12
-    }
+      { tema: 0, desde: 67 },  // Me mantiene viva
+      { tema: 1, desde: 125 }, // Callejón sin salida
+      { tema: 2, desde: 163 }, // Espacio tiempo
+      { tema: 3, desde: 157 }, // Bastante despierto
+      { tema: 4, desde: 176 }  // El destino es andar
+    ]
   }
 };

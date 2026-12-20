@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Archivo:wght@400;500;700&family=Young+Serif&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261220b">
+<link rel="stylesheet" href="css/style.css?v=20261220d">
 </head>
 <body class="is-day">
 
@@ -55,7 +55,6 @@
     <p class="kicker">El viaje de Totoro</p>
     <h2 class="t-title">Fotos</h2>
   </div>
-  <div class="counter" aria-hidden="true"><b data-now>01</b><span>/</span><span data-all>00</span></div>
   <div class="wrap book" id="book2" data-flash="day"></div>
   <div class="checker bottom" aria-hidden="true"></div>
 </section>
@@ -119,6 +118,17 @@
   </div>
 </footer>
 
+<!-- Banda sonora del recorrido -->
+<div class="st" id="st" hidden>
+  <button class="st-main" id="stMain" type="button" aria-pressed="false">
+    <span class="st-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="st-txt"><b id="stTitle">Belgrano Oeste</b><small id="stPart">Suena al primer toque en la página</small></span>
+  </button>
+  <button class="st-skip" id="stSkip" type="button" aria-label="Siguiente parte" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM17 5h2v14h-2z"/></svg>
+  </button>
+</div>
+
 <!-- Lightbox -->
 <dialog class="lightbox" id="lightbox">
   <button class="close" id="lbClose" aria-label="Cerrar">✕</button>
@@ -127,8 +137,9 @@
   <button class="lb-nav next" id="lbNext" aria-label="Foto siguiente">→</button>
 </dialog>
 
-<script src="js/config.js?v=20261220b"></script>
-<script src="js/main.js?v=20261220b"></script>
-<script src="js/album.js?v=20261220b"></script>
+<script src="js/config.js?v=20261220d"></script>
+<script src="js/main.js?v=20261220d"></script>
+<script src="js/album.js?v=20261220d"></script>
+<script src="js/soundtrack.js?v=20261220d"></script>
 </body>
 </html>

@@ -1,7 +1,6 @@
 /* Reproductor de El viaje de Totoro (totoro.html)
    Lista de temas con play/pausa, barra de progreso y paso automático al siguiente.
-   Arranca solo: intenta sonar al cargar y, si el navegador lo bloquea,
-   con el primer toque, clic o tecla en la página. */
+   Al darle play, la música de fondo se calla; al pausar, vuelve. */
 {
 const temas = (window.BANDA || {}).totoro || [];
 const $ = id => document.getElementById(id);
@@ -40,7 +39,7 @@ function paint() {
   });
   $("album").classList.toggle("playing", playing);
   $("playAll").classList.toggle("playing", playing);
-  $("playAllTxt").textContent = blocked ? "Suena al primer toque" : playing ? "Pausar" : cur < 0 ? "Escuchar el disco" : "Seguir escuchando";
+  $("playAllTxt").textContent = playing ? "Pausar" : cur < 0 ? "Escuchar el disco" : "Seguir escuchando";
 }
 
 async function play(i) {
@@ -49,12 +48,13 @@ async function play(i) {
     audio.src = temas[i].archivo;
   }
   wanted = true;
+  dispatchEvent(new Event("ext-play"));
   try { await audio.play(); blocked = false; }
   catch (e) { blocked = true; }
   paint();
 }
 function toggle(i) {
-  if (i === cur && !audio.paused) { wanted = false; audio.pause(); }
+  if (i === cur && !audio.paused) { wanted = false; audio.pause(); dispatchEvent(new Event("ext-stop")); }
   else play(i);
 }
 
@@ -89,13 +89,5 @@ audio.addEventListener("pause", paint);
 // Si arrancan Spotify o YouTube, el disco se pausa
 addEventListener("embed-play", () => { wanted = false; audio.pause(); });
 
-// Arranque automático
-function unlock(e) {
-  if (!blocked || !wanted) return;
-  if (e && e.target.closest && e.target.closest(".album, .screen")) return;
-  play(cur);
-}
-for (const ev of ["pointerdown", "keydown", "touchend"]) addEventListener(ev, unlock, { capture: true, passive: true });
-play(0);
 }
 }

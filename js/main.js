@@ -213,16 +213,4 @@ if (!glow) {} else if (matchMedia("(pointer: fine)").matches && !calm) {
     glow.style.setProperty("--y", e.clientY + "px");
   }, { passive: true });
 } else glow.style.display = "none";
-
-/* ── Título líquido: la turbulencia respira ── */
-const turb = $("turb");
-if (turb && !calm) {
-  const t0 = performance.now();
-  const loop = t => {
-    const s = (t - t0) / 1000;
-    turb.setAttribute("baseFrequency", `${(0.008 + Math.sin(s * 0.35) * 0.003).toFixed(4)} ${(0.014 + Math.cos(s * 0.27) * 0.005).toFixed(4)}`);
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
-}
 }
