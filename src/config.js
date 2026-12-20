@@ -46,11 +46,13 @@ export const totoro = [
   - partes: en el orden en que suenan. "tema" es la posición en la lista
             (0 = el primero), "desde" el segundo donde arranca y "dura"
             cuántos segundos suena, fundidos incluidos.
+  - volumen: con cuánto arranca, de 0 a 1 (0.5 = la mitad). Después lo elige cada persona.
   - sube / baja / pausa: segundos de entrada, de salida y de silencio entre temas.
 */
 export const musica = {
   disco: "El viaje de Totoro",
   temas: totoro,
+  volumen: 0.5,
   sube: 2,
   baja: 3,
   pausa: 0.4,

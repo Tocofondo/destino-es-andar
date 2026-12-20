@@ -4,26 +4,30 @@
 import gsap from "gsap";
 import { musica } from "../config.js";
 import { ruta } from "../ruta.js";
+import { conVolumen } from "./volumen.js";
 
 const { partes, temas, sube, baja, pausa } = musica;
 const ui = document.getElementById("st");
 const boton = document.getElementById("stMain");
 const saltar = document.getElementById("stSkip");
+const botonEntero = document.getElementById("stFull");
 const titulo = document.getElementById("stTitle");
 const detalle = document.getElementById("stPart");
 const barras = ui.querySelectorAll(".st-eq i");
 const espera = seg => new Promise(r => setTimeout(r, seg * 1000));
 
-/* ── Audio: <audio> → volumen → analizador → parlantes ── */
+/* ── Audio: <audio> → fundido → analizador → volumen elegido → parlantes ── */
 const audio = new Audio();
 audio.preload = "auto";
 const ctx = new AudioContext();
+const fundido = ctx.createGain();
 const volumen = ctx.createGain();
 const analizador = ctx.createAnalyser();
 analizador.fftSize = 64;
 const datos = new Uint8Array(analizador.frequencyBinCount);
-volumen.gain.value = 0;
-ctx.createMediaElementSource(audio).connect(volumen).connect(analizador).connect(ctx.destination);
+fundido.gain.value = 0;
+ctx.createMediaElementSource(audio).connect(fundido).connect(analizador).connect(volumen).connect(ctx.destination);
+conVolumen(v => volumen.gain.setTargetAtTime(v, ctx.currentTime, 0.03));
 
 /* ── Estado ── */
 let actual = 0;         // parte que suena
@@ -33,11 +37,13 @@ let bloqueada = true;   // el navegador todavía no dejó sonar
 let cambiando = true;   // en medio de un cambio de tema
 let turno = 0;          // cada orden nueva deja sin efecto a las anteriores
 let fallas = 0;
+let entero = false;     // temas enteros en vez de partes
+try { entero = localStorage.getItem("entero") === "si"; } catch (e) {}
 
 /* ── Fundidos ── */
 let rampa = { de: 0, a: 0, t: 0, seg: 0 };
 function fundir(a, seg) {
-  const t = ctx.currentTime, g = volumen.gain;
+  const t = ctx.currentTime, g = fundido.gain;
   const k = rampa.seg ? Math.min(1, (t - rampa.t) / rampa.seg) : 1;
   const de = rampa.de + (rampa.a - rampa.de) * k;
   g.cancelScheduledValues(t);
@@ -72,13 +78,14 @@ async function pasarA(i, bajada = 0.6, subida = sube) {
 
   const sonaba = !audio.paused;
   await apagar(bajada);
-  if (sonaba && vigente()) await espera(pausa);
+  if ((sonaba || audio.ended) && vigente()) await espera(pausa);
   if (!vigente()) return;
+  fundir(0, 0);
 
   actual = (i + partes.length) % partes.length;
   const parte = partes[actual];
   mostrar();
-  await cargar(temas[parte.tema].archivo, parte.desde);
+  await cargar(temas[parte.tema].archivo, entero ? 0 : parte.desde);
   if (!vigente()) return;
 
   try {
@@ -87,7 +94,7 @@ async function pasarA(i, bajada = 0.6, subida = sube) {
     if (ctx.state !== "running") await Promise.race([ctx.resume(), espera(0.3)]);
     if (!vigente()) return;
     if (ctx.state !== "running") { audio.pause(); bloqueada = true; return mostrar(); }
-    empezo(Math.min(subida, parte.dura / 3));
+    empezo(entero ? 0.1 : Math.min(subida, parte.dura / 3));
   } catch (e) {
     if (!vigente()) return;
     if (e.name === "NotAllowedError") { bloqueada = true; mostrar(); }
@@ -104,7 +111,7 @@ function empezo(subida) {
 
 // Al acercarse el final de la parte, empieza el cambio (la bajada termina justo en el final)
 audio.addEventListener("timeupdate", () => {
-  if (cambiando) return;
+  if (cambiando || entero) return; // entero: suena hasta que termina solo ("ended")
   const { desde, dura } = partes[actual];
   const resta = Math.min(desde + dura, audio.duration || Infinity) - audio.currentTime;
   const bajada = Math.min(baja, dura / 3);
@@ -132,6 +139,13 @@ boton.addEventListener("click", () => {
   else { turno++; apagar(0.6); }
   mostrar();
 });
+botonEntero.addEventListener("click", () => {
+  entero = !entero;
+  try { localStorage.setItem("entero", entero ? "si" : "no"); } catch (e) {}
+  if (prendida && !cedida) pasarA(actual); // el mismo tema, desde el principio o desde su parte
+  mostrar();
+});
+document.getElementById("stVol").addEventListener("change", desbloquear);
 saltar.addEventListener("click", () => { if (!cedida && !bloqueada) pasarA(actual + 1); });
 
 // Otro reproductor toma la posta: la música de fondo se calla, y vuelve si el disco se pausa
@@ -151,12 +165,13 @@ function mostrar() {
     !prendida ? ["Sonido apagado", "Tocá para volver a escuchar"] :
     cedida    ? ["En pausa", "Tocá para volver a la música"] :
     bloqueada ? ["Destino es andar", "Suena al primer toque en la página"] :
-                [temas[partes[actual].tema].titulo, "De " + musica.disco];
+                [temas[partes[actual].tema].titulo, entero ? "Tema entero" : "De " + musica.disco];
   titulo.textContent = a;
   detalle.textContent = b;
   ui.classList.toggle("on", prendida);
   boton.setAttribute("aria-pressed", prendida);
   saltar.hidden = !prendida;
+  botonEntero.setAttribute("aria-pressed", entero);
 }
 
 // Barritas y --lvl: el nivel del sonido, que el CSS usa para que los fondos respiren

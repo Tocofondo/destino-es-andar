@@ -1,3 +1,6 @@
+---
+import { musica } from "../config.js";
+---
 <div class="st on" id="st">
   <button class="st-main" id="stMain" type="button" aria-pressed="true">
     <span class="st-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -6,5 +9,10 @@
   <button class="st-skip" id="stSkip" type="button" aria-label="Siguiente tema">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM17 5h2v14h-2z"/></svg>
   </button>
+  <button class="st-full" id="stFull" type="button" aria-pressed="false" aria-label="Escuchar los temas enteros" title="Escuchar los temas enteros">Entero</button>
+  <label class="st-vol">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9zM15.5 8.2v7.6a4.2 4.2 0 0 0 0-7.6z"/></svg>
+    <input id="stVol" type="range" min="0" max="100" step="1" value={musica.volumen * 100} aria-label="Volumen">
+  </label>
 </div>
 <script>import "../scripts/musica.js";</script>

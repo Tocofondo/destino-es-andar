@@ -12,11 +12,20 @@
 .st-txt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-txt small{font-size:13px;color:var(--lav);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-skip{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;color:var(--cream);background:rgba(12,6,24,.82);box-shadow:inset 0 0 0 1px rgba(201,179,255,.35)}
+.st-full{height:44px;padding:0 16px;border:0;border-radius:999px;cursor:pointer;font:700 14px var(--body);color:var(--cream);background:rgba(12,6,24,.82);box-shadow:inset 0 0 0 1px rgba(201,179,255,.35)}
+.st-full[aria-pressed=true]{color:var(--night);background:var(--lav)}
+.st-vol{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:999px;color:var(--cream);background:rgba(12,6,24,.82);box-shadow:inset 0 0 0 1px rgba(201,179,255,.35)}
+.st-vol svg{width:18px;height:18px;fill:currentColor;flex:none}
+.st-vol input{-webkit-appearance:none;appearance:none;width:90px;height:44px;margin:0;background:transparent;cursor:pointer}
+.st-vol input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--magenta) var(--v,50%),rgba(245,236,223,.3) 0)}
+.st-vol input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--magenta) var(--v,50%),rgba(245,236,223,.3) 0)}
+.st-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--cream)}
+.st-vol input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--cream)}
 .st-skip svg{width:16px;height:16px;fill:currentColor}
 .blobs{transform:scale(calc(1 + var(--lvl,0) * .14));transition:transform .12s linear}
 .glow{opacity:calc(.75 + var(--lvl,0) * .6)}
 @media(max-width:600px){
   .st{left:12px;bottom:12px}.st-main{min-height:44px;padding:4px 14px 4px 4px;gap:8px}.st-eq{width:34px;height:34px}
-  .st{left:auto;right:12px}.st-main{padding:4px}.st-txt{display:none}.st-skip{width:40px;height:40px}
+  .st{left:auto;right:12px}.st-main{padding:4px}.st-txt{display:none}.st-skip{width:40px;height:40px}.st-full{height:40px;padding:0 12px}.st-vol{height:40px;padding:0 12px 0 10px}.st-vol input{width:72px;height:40px}
 }
 @media(max-width:600px){.slot.docked .screen,.slot.docked .dockbar{bottom:84px}.slot.docked .dockbar{bottom:calc(84px + var(--dh,80px))}}

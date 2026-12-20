@@ -20,6 +20,9 @@ Abre en http://localhost:4321/destino-es-andar/ y se actualiza sola al guardar.
   (qué partes suenan, en qué orden, desde qué segundo, cuánto duran y los fundidos).
 - `src/fotos.js`: las fotos de cada disco y cómo se acomodan.
 
+La música de fondo arranca con el volumen en la mitad (`volumen` en `src/config.js`). Cada persona puede
+cambiarlo y elegir temas enteros con el botón "Entero"; el navegador se acuerda.
+
 ## Dónde está cada cosa
 - `src/layouts/Pagina.astro`: lo que comparten las dos páginas.
 - `src/components/`: los bloques (fotos, reproductor, plataformas, redes, música).

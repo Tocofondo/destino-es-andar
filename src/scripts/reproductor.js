@@ -1,10 +1,13 @@
 /* Reproductor de El viaje de Totoro: play/pausa, barra de progreso y paso al tema siguiente.
    Avisa con "disco:suena" y "disco:pausa" para que la música de fondo se calle o vuelva. */
+import { conVolumen } from "./volumen.js";
+
 const album = document.getElementById("album");
 const botonDisco = document.getElementById("playAll");
 const textoBoton = document.getElementById("playAllTxt");
 const filas = [...album.querySelectorAll(".trk")];
 const audio = new Audio();
+conVolumen(v => { audio.volume = v; });
 let actual = -1;
 
 const reloj = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "–:––";
