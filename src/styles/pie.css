@@ -1,0 +1,13 @@
+/* ── Redes ── */
+.social{position:relative;overflow:hidden;padding:clamp(90px,12vw,160px) 0;text-align:center;isolation:isolate;background:var(--night)}
+.social h2{font-size:clamp(38px,6vw,76px);max-width:14ch;margin:0 auto .6em}
+.blobs.small span{opacity:.55}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.links a{min-height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:10px;border-radius:999px;text-decoration:none;font-weight:700;
+  background:rgba(12,6,24,.6);box-shadow:inset 0 0 0 1.5px rgba(201,179,255,.4);transition:all .3s;backdrop-filter:blur(6px)}
+.links a:hover{background:var(--cream);color:var(--night);box-shadow:0 0 40px rgba(255,62,200,.6);transform:translateY(-3px) rotate(-1deg)}
+.links svg{width:20px;height:20px;fill:currentColor}
+
+/* ── Footer ── */
+.foot{padding:28px 0;background:#07030f;font-size:14px;color:var(--muted)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}

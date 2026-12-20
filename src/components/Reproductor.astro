@@ -1,0 +1,21 @@
+---
+// Lista de temas del disco con su reproductor
+import { ruta } from "../ruta.js";
+const { temas } = Astro.props;
+---
+<div class="album" id="album">
+  <button class="play-all" id="playAll" type="button">
+    <span class="pi" aria-hidden="true"></span><span id="playAllTxt">Escuchar el disco</span>
+  </button>
+  <ol class="tracks">
+    {temas.map((t, i) => (
+      <li class="trk" data-src={ruta(t.archivo)} data-titulo={t.titulo}>
+        <button class="tp" type="button" aria-label={`Reproducir ${t.titulo}`}><span>{i + 1}</span></button>
+        <span class="tn">{t.titulo}</span>
+        <span class="tt">–:––</span>
+        <span class="bar"><i></i></span>
+      </li>
+    ))}
+  </ol>
+</div>
+<script>import "../scripts/reproductor.js";</script>

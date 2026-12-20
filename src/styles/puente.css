@@ -1,0 +1,22 @@
+/* ── Puente entre discos ── */
+.bridge{padding:clamp(80px,10vw,130px) 0;background:linear-gradient(180deg,var(--night),var(--deep))}
+.bridge-in{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;max-width:860px}
+.bridge img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;transform:rotate(-3deg);box-shadow:0 0 0 8px #e9e0d2,0 30px 60px rgba(0,0,0,.6)}
+.bridge.back img{aspect-ratio:1/1}
+.bridge h2{font-size:clamp(36px,5vw,60px)}
+#anterior h2{font-family:"Young Serif",Georgia,serif;font-style:normal;font-weight:400}
+@media(max-width:560px){.bridge-in{grid-template-columns:1fr}.bridge img{width:62%}}
+
+/* Ventana a la noche dentro de Totoro */
+.bridge.back{background:linear-gradient(180deg,#d9eef8,#d9eef8)}
+.bridge.back .bridge-in{border-radius:24px;padding:clamp(28px,4vw,48px);color:var(--cream);
+  background:radial-gradient(80% 100% at 75% 20%,#2a1050,#08040f 75%);box-shadow:0 30px 70px rgba(22,48,27,.25)}
+.bridge.back .btn{background:var(--lav);color:var(--night)}
+.bridge.back h2{color:#ece3f4;text-shadow:0 0 24px rgba(160,70,255,.35)}
+/* Ventana al día dentro de Belgrano Oeste */
+#anterior .bridge-in{position:relative;overflow:hidden;color:#16301b;border-radius:24px;padding:clamp(28px,4vw,48px);
+  background:linear-gradient(160deg,#bfe3f5,#e3f3ea 55%,#fbf7ea);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 80px rgba(255,216,77,.18)}
+#anterior .bridge-in::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:conic-gradient(#c2477e 25%,#f3e58a 0 50%,#c2477e 0 75%,#f3e58a 0) 0 0/24px 24px}
+#anterior .kicker{color:#c2477e}
+#anterior .btn{background:#16301b;color:#fbf7ea}
+#anterior img{box-shadow:0 0 0 8px #fff,0 20px 40px rgba(22,48,27,.25)}

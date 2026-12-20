@@ -1,0 +1,60 @@
+---
+// El viaje de Totoro, el primer disco. De día.
+import { Image } from "astro:assets";
+import Pagina from "../layouts/Pagina.astro";
+import Reproductor from "../components/Reproductor.astro";
+import Fotos from "../components/Fotos.astro";
+import Plataformas from "../components/Plataformas.astro";
+import Puente from "../components/Puente.astro";
+import { totoro } from "../config.js";
+import { fotosTotoro } from "../fotos.js";
+import { ruta } from "../ruta.js";
+import tapa from "../img/totoro-cover.jpg";
+import tapaBelgrano from "../img/cover.jpg";
+---
+<Pagina
+  dia
+  titulo="Destino es andar · El viaje de Totoro"
+  tituloRedes="El viaje de Totoro · Destino es andar"
+  descripcion="El viaje de Totoro, el primer disco de Destino es andar. Escuchalo completo."
+  busqueda="Página del primer disco de la banda Destino es andar, El viaje de Totoro. Estética de día en un jardín, con tablero de ajedrez rosa y amarillo, cielo y sol. Tiene un reproductor con los cinco temas del disco, un book de fotos que se revela al bajar y los links para escucharlo en Spotify y YouTube."
+  portada={tapa}
+  inicio={ruta("totoro.html")}
+>
+  <Fragment slot="menu">
+    <a class="to-belgrano" href={ruta()}>Belgrano Oeste<span class="opt"> · nuevo</span></a>
+    <a href="#totoro">El disco</a>
+    <a href="#totoro-fotos">Fotos</a>
+    <a href="#escuchar">Escuchar</a>
+    <a href="#redes">Redes</a>
+  </Fragment>
+
+  <section class="totoro day" id="totoro">
+    <div class="checker" aria-hidden="true"></div>
+    <div class="wrap totoro-grid">
+      <figure class="polaroid reveal">
+        <Image src={tapa} alt="Tapa de El viaje de Totoro: la banda jugando al ajedrez bajo un paraguas en el jardín" loading="eager" />
+        <figcaption>El viaje de Totoro</figcaption>
+      </figure>
+      <div class="totoro-text reveal">
+        <p class="kicker">Primer disco · {totoro.length} temas</p>
+        <h2 class="t-title">El viaje de Totoro</h2>
+        <Reproductor temas={totoro} />
+      </div>
+    </div>
+  </section>
+
+  <section class="photos day" id="totoro-fotos">
+    <div class="wrap book-head reveal">
+      <p class="kicker">El viaje de Totoro</p>
+      <h2 class="t-title">Fotos</h2>
+    </div>
+    <Fotos fotos={fotosTotoro} />
+    <div class="checker bottom" aria-hidden="true"></div>
+  </section>
+
+  <Plataformas />
+
+  <Puente class="back" id="siguiente" img={tapaBelgrano} alt="Arte de Belgrano Oeste"
+    etiqueta="Próximo disco" titulo="Belgrano Oeste" href={ruta()} />
+</Pagina>

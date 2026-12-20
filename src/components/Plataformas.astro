@@ -1,0 +1,65 @@
+---
+// Sección "Escuchar": arma los reproductores con los links de src/config.js
+import { plataformas } from "../config.js";
+
+function spotify(url) {
+  const m = url.match(/(?:spotify:|open\.spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?)(artist|album|track|playlist|episode|show)[:/]([A-Za-z0-9]+)/);
+  return m && `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0`;
+}
+function youtube(url) {
+  const lista = url.match(/[?&]list=([\w-]+)/)?.[1];
+  const video = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/)?.[1];
+  const base = "https://www.youtube-nocookie.com/embed/";
+  if (video) return `${base}${video}?rel=0${lista ? "&list=" + lista : ""}`;
+  return lista && `${base}videoseries?list=${lista}`;
+}
+
+const opciones = [
+  { id: "spotify", nombre: "Spotify", clase: "sp", link: plataformas.spotify, src: spotify(plataformas.spotify) },
+  { id: "youtube", nombre: "YouTube", clase: "yt", link: plataformas.youtube, src: youtube(plataformas.youtube) }
+];
+---
+<section class="listen" id="escuchar">
+  <div class="wrap">
+    <div class="listen-head reveal">
+      <h2>Escuchar</h2>
+      <p>El viaje de Totoro en Spotify y YouTube.</p>
+    </div>
+
+    <div class="player reveal">
+      <div class="tabs" role="tablist" aria-label="Plataforma">
+        {opciones.map((o, i) => (
+          <button role="tab" id={`tab-${o.id}`} aria-selected={i === 0 ? "true" : "false"} data-p={o.id}>{o.nombre}</button>
+        ))}
+      </div>
+
+      <div class="slot" id="slot">
+        <div class="screen" id="screen" role="tabpanel"></div>
+        <div class="dockbar">
+          <span>Sonando · El viaje de Totoro</span>
+          <a href="#escuchar">Ver reproductor</a>
+          <button id="dockClose" aria-label="Dejar de seguirme">✕</button>
+        </div>
+      </div>
+      <button class="btn ghost follow" id="follow" type="button">Seguir escuchando mientras navego</button>
+
+      <div class="outlinks">
+        {opciones.filter(o => o.link).map(o => <a href={o.link} target="_blank" rel="noopener">Abrir en {o.nombre} ↗</a>)}
+      </div>
+    </div>
+  </div>
+
+  {opciones.map(o => (
+    <template id={`embed-${o.id}`}>
+      {o.src
+        ? <iframe class={o.clase} src={o.src} title={`Reproductor de ${o.nombre}`} loading="lazy" allowfullscreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        : <div class="soon">
+            <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+            <b>Próximamente</b><p>Llega pronto a {o.nombre}.</p>
+          </div>}
+    </template>
+  ))}
+</section>
+<script>import "../scripts/plataformas.js";</script>

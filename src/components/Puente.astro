@@ -1,0 +1,15 @@
+---
+// Tarjeta que lleva al otro disco
+import { Image } from "astro:assets";
+const { id, img, alt, etiqueta, titulo, href, class: clase } = Astro.props;
+---
+<section class:list={["bridge", clase]} id={id}>
+  <div class="wrap bridge-in reveal">
+    <Image src={img} alt={alt} width={440} />
+    <div>
+      <p class="kicker">{etiqueta}</p>
+      <h2>{titulo}</h2>
+      <div class="cta"><a class="btn" href={href}>Ir a {titulo}</a></div>
+    </div>
+  </div>
+</section>

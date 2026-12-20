@@ -1,0 +1,85 @@
+/* ═════════ EL VIAJE DE TOTORO · de día ═════════ */
+.day{--ink:#16301b;--leaf:#2f6b35;--sky:#9fd3f0;--sun:#ffd84d;--pink:#c2477e;--paper:#fbf7ea;color:var(--ink)}
+.day .kicker{color:var(--pink)}
+.t-title{font-family:"Young Serif",Georgia,serif;font-style:normal;font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+.totoro{position:relative;padding:clamp(70px,9vw,120px) 0 clamp(80px,10vw,130px);
+  background:linear-gradient(180deg,#bfe3f5 0%,#e3f3ea 45%,var(--paper) 100%)}
+.checker{position:absolute;left:0;right:0;top:0;height:18px;
+  background:conic-gradient(var(--pink) 25%,#f3e58a 0 50%,var(--pink) 0 75%,#f3e58a 0) 0 0/36px 36px;opacity:.9}
+.checker.bottom{top:auto;bottom:0}
+.totoro-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.polaroid{margin:0;justify-self:center;width:min(100%,440px);background:#fff;padding:14px 14px 0;border-radius:4px;transform:rotate(-3deg);
+  box-shadow:0 30px 60px rgba(22,48,27,.25),0 2px 6px rgba(0,0,0,.1);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.polaroid:hover{transform:rotate(-1deg) translateY(-6px)}
+.polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;margin-left:-55px;background:rgba(243,229,138,.8);transform:rotate(2deg)}
+.polaroid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.polaroid figcaption{font:22px/1 "Young Serif",serif;text-align:center;padding:16px 0 18px;color:var(--ink)}
+.totoro-text .t-title{font-size:clamp(42px,6vw,76px);line-height:1}
+.totoro-text>p{color:#36523a}
+.album{margin-top:26px;background:rgba(255,255,255,.7);border-radius:22px;padding:18px;box-shadow:0 20px 50px rgba(22,48,27,.12),inset 0 0 0 1px rgba(22,48,27,.08)}
+.play-all{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 22px 0 8px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--ink);color:var(--paper);font:700 16px var(--body);transition:transform .2s,background .3s}
+.play-all:hover{transform:translateY(-2px);background:var(--leaf)}
+.pi{width:38px;height:38px;border-radius:50%;background:var(--sun);position:relative;flex:none}
+.pi::after{content:"";position:absolute;left:14px;top:11px;border-left:13px solid var(--ink);border-block:8px solid transparent}
+.playing .pi::after,.trk.on.playing .tp::after{left:12px;top:12px;width:14px;height:14px;border:0;
+  background:linear-gradient(90deg,var(--ink) 0 35%,transparent 35% 65%,var(--ink) 65%)}
+.tracks{list-style:none;margin:14px 0 0;padding:0;counter-reset:t}
+.trk{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:56px;padding:6px 12px 6px 6px;
+  border-radius:14px;cursor:pointer;transition:background .25s}
+.trk:hover{background:rgba(159,211,240,.25)}
+.trk.on{background:rgba(243,229,138,.45)}
+.tp{width:38px;height:38px;border-radius:50%;border:0;background:rgba(22,48,27,.08);position:relative;cursor:pointer;color:var(--ink);font:600 14px var(--body)}
+.trk.on .tp{background:var(--pink);color:#fff}
+.trk.on .tp::after{content:"";position:absolute;left:15px;top:12px;border-left:11px solid #fff;border-block:7px solid transparent}
+.trk.on.playing .tp::after{background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%)}
+.trk.on .tp span{visibility:hidden}
+.tn{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt{font-size:14px;color:#4f6b52;font-variant-numeric:tabular-nums}
+.bar{grid-column:2 / -1;height:4px;border-radius:2px;background:rgba(22,48,27,.12);overflow:hidden;display:none;cursor:pointer}
+.trk.on .bar{display:block}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--pink))}
+.photos.day{background:linear-gradient(180deg,var(--paper),#eef6df 60%,#f6eed5);padding-bottom:clamp(90px,11vw,150px)}
+.photos.day .book-head p:last-child{color:#4f6b52}
+.photos.day .shot .pic{border-radius:6px;box-shadow:0 18px 40px rgba(22,48,27,.18)}
+.photos.day .shot.full .pic{border-radius:0}
+.listen{background:linear-gradient(180deg,#f6eed5 0%,#c98aa8 10%,#3a2366 26%,var(--night) 46%)}
+@media(max-width:860px){.totoro-grid{grid-template-columns:1fr}}
+
+/* ── Página de día (totoro.html) ── */
+.is-day .totoro{padding-top:clamp(120px,12vw,160px)}
+.is-day .nav:not(.solid) .brand,.is-day .nav:not(.solid) nav a{color:#16301b}
+.nav nav a.to-belgrano{color:#ece3f4;background:#1b0c33;padding:8px 14px;border-radius:999px;font-weight:700;box-shadow:inset 0 0 0 1.5px #e86ad0}
+.is-day .nav nav a.to-belgrano,.nav nav a.to-belgrano:hover{color:#ece3f4}
+.is-day .grain{opacity:.07}
+
+/* ── Contraste día / noche ── */
+/* Totoro: todo de día */
+.is-day{background:var(--paper,#fbf7ea)}
+.is-day .nav .brand,.is-day .nav nav a:not(.to-belgrano){color:#16301b}
+.is-day .nav.solid{background:rgba(251,247,234,.86);box-shadow:0 1px 0 rgba(22,48,27,.08)}
+.is-day .listen{background:linear-gradient(180deg,#f6eed5,#d9eef8);color:#16301b}
+.is-day .listen h2{font-family:"Young Serif",Georgia,serif;font-style:normal;font-weight:400}
+.is-day .listen-head p{color:#4f6b52}
+.is-day .player{background:#fff;box-shadow:0 30px 70px rgba(22,48,27,.15),inset 0 0 0 1px rgba(22,48,27,.08)}
+.is-day .tabs{background:rgba(22,48,27,.07)}
+.is-day .tabs button{color:#36523a}
+.is-day .tabs button[aria-selected=true]{background:#16301b;color:#fbf7ea;box-shadow:none}
+.is-day .tabs button[data-p=youtube][aria-selected=true]{background:#c2477e}
+.is-day .btn{background:#16301b;color:#fbf7ea}
+.is-day .btn:hover{background:#2f6b35;box-shadow:0 10px 24px rgba(22,48,27,.25)}
+.is-day .btn.ghost{background:transparent;color:#16301b;box-shadow:inset 0 0 0 1.5px rgba(22,48,27,.4)}
+.is-day .outlinks a{color:#c2477e}
+.is-day .screen{background:#eef6df}
+.is-day .social{background:linear-gradient(180deg,#d9eef8,#bfe3f5);color:#16301b}
+.is-day .social h2{font-family:"Young Serif",Georgia,serif;font-style:normal;font-weight:400}
+.is-day .social .b1{background:#ffd84d}.is-day .social .b2{background:#f0a3c4}
+.is-day .links a{background:#fff;color:#16301b;box-shadow:0 8px 20px rgba(22,48,27,.1)}
+.is-day .links a:hover{background:#16301b;color:#fbf7ea}
+.is-day .foot{background:#16301b;color:#cfe3c8}
+.is-day .glow{display:none}
+
+/* Totoro: abierto, con aire */
+.photos.day .book{row-gap:clamp(70px,10vw,160px);column-gap:clamp(28px,4vw,64px);max-width:1180px}
+.photos.day .book-head{margin-bottom:clamp(60px,9vw,130px)}
+.totoro{padding-bottom:clamp(110px,13vw,180px)}

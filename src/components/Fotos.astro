@@ -1,0 +1,25 @@
+---
+// Book de fotos con vista en grande. Recibe la lista de src/fotos.js
+import { Image } from "astro:assets";
+const { fotos } = Astro.props;
+---
+<div class="wrap book">
+  {fotos.map((f, i) => (
+    <button
+      class:list={["shot", { full: f.full, sq: f.sq }]}
+      style={{ "--c": f.c, "--mt": f.mt }}
+      data-grande={f.img.src}
+      aria-label={`Ver foto ${i + 1}${f.alt ? ": " + f.alt : ""}`}
+    >
+      <span class="pic"><Image src={f.img} alt={f.alt ?? "Foto de Destino es andar"} /></span>
+    </button>
+  ))}
+</div>
+
+<dialog class="lightbox" id="lightbox">
+  <button class="close" id="lbClose" aria-label="Cerrar">✕</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Foto anterior">←</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav next" id="lbNext" aria-label="Foto siguiente">→</button>
+</dialog>
+<script>import "../scripts/lightbox.js";</script>

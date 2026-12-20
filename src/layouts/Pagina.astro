@@ -1,0 +1,55 @@
+---
+// Lo que comparten todas las páginas: cabecera, menú, pie y música de fondo
+import "../styles/base.css";
+import "../styles/belgrano.css";
+import "../styles/plataformas.css";
+import "../styles/fotos.css";
+import "../styles/pie.css";
+import "../styles/totoro.css";
+import "../styles/puente.css";
+import "../styles/musica.css";
+import "../styles/animaciones.css";
+import Redes from "../components/Redes.astro";
+import Musica from "../components/Musica.astro";
+
+const { titulo, tituloRedes = titulo, descripcion, busqueda, portada, inicio, dia = false } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{titulo}</title>
+  <meta name="claude:search" content={busqueda}>
+  <meta name="description" content={descripcion}>
+  <meta property="og:title" content={tituloRedes}>
+  <meta property="og:description" content="El viaje de Totoro y Belgrano Oeste.">
+  <meta property="og:image" content={new URL(portada.src, Astro.site)}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Archivo:wght@400;500;700&family=Young+Serif&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body class:list={{ "is-day": dia }}>
+  <div class="fx" aria-hidden="true">{!dia && <div class="glow"></div>}<div class="grain"></div></div>
+
+  <header class="nav">
+    <a class="brand" href={inicio}>Destino es andar</a>
+    <nav><slot name="menu" /></nav>
+  </header>
+
+  <main>
+    <slot />
+    <Redes />
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Destino es andar · El viaje de Totoro · Belgrano Oeste</span>
+      <a href="https://linktr.ee/destinoesandar" target="_blank" rel="noopener">linktr.ee/destinoesandar</a>
+    </div>
+  </footer>
+
+  <Musica />
+  <script>import "../scripts/animaciones.js";</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* ── Destino es andar · Belgrano Oeste ───────────────────────── */
+:root{
+  color-scheme: dark;
+  --night:#08040f;
+  --deep:#120822;
+  --violet:#8b3dff;
+  --lav:#c9b3ff;
+  --magenta:#ff3ec8;
+  --orange:#ff6a2a;
+  --cream:#f5ecdf;
+  --muted:#b9a9d6;
+  --display:"Fraunces", Georgia, serif;
+  --body:"Archivo", system-ui, sans-serif;
+  --stamp:"VT323", ui-monospace, monospace;
+  --r:18px;
+}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2{font-family:var(--display);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 1;line-height:1.05;margin:0 0 .5em}
+h2{font-size:clamp(34px,5vw,56px);font-style:italic}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:2px solid var(--magenta);outline-offset:3px;border-radius:6px}
+
+/* ── Capas globales: grano + glow del cursor ── */
+.fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:90}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .9s steps(6) infinite}
+@keyframes grain{
+  0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}
+  60%{transform:translate(-2%,4%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
+.glow{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,61,255,.14),rgba(255,62,200,.05) 40%,transparent 70%);
+  mix-blend-mode:screen;}
+@media(pointer:coarse){.glow{display:none}}
+
+/* ── Nav ── */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px clamp(16px,4vw,40px);transition:background .4s,backdrop-filter .4s}
+.nav.solid{background:rgba(12,6,24,.72);backdrop-filter:blur(14px)}
+.brand{font-family:var(--display);font-style:italic;font-weight:700;font-size:21px;text-decoration:none;white-space:nowrap}
+.nav nav{display:flex;gap:clamp(10px,2.4vw,28px);overflow-x:auto;scrollbar-width:none}
+.nav nav a{flex:none;text-decoration:none;font-size:15px;color:var(--muted);padding:10px 0;white-space:nowrap;transition:color .2s}
+.nav nav a:hover{color:var(--cream)}
+@media(max-width:640px){.brand{display:none}.nav{justify-content:flex-start}.nav nav{max-width:100%}.nav nav .opt{display:none}}
+
+/* ── Botones ── */
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;
+  font:700 16px var(--body);text-decoration:none;color:var(--night);cursor:pointer;
+  background:var(--lav);transition:background .3s,box-shadow .3s,transform .2s}
+.btn:hover{background:#e6dbff;box-shadow:0 0 22px rgba(201,179,255,.35);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(245,236,223,.5)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--cream),0 0 26px rgba(139,61,255,.5)}
+
+/* ── Blobs líquidos ── */
+.blobs{position:absolute;inset:0;overflow:hidden;pointer-events:none;filter:blur(60px) saturate(1.3)}
+.blobs span{position:absolute;border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;mix-blend-mode:screen;opacity:.5;animation:morph 18s ease-in-out infinite alternate}
+.b1{width:52vmax;height:52vmax;left:-14vmax;top:-12vmax;background:#3b1480}
+.b2{width:40vmax;height:40vmax;right:-10vmax;top:10vmax;background:#6e1b63;animation-duration:22s!important;animation-delay:-6s!important;opacity:.4!important}
+.b3{width:34vmax;height:34vmax;left:30%;bottom:-18vmax;background:#1f0f5c;animation-duration:26s!important;animation-delay:-11s!important}
+@keyframes morph{
+  0%{transform:translate(0,0) rotate(0) scale(1);border-radius:42% 58% 63% 37% / 41% 44% 56% 59%}
+  33%{transform:translate(6vmax,4vmax) rotate(60deg) scale(1.15);border-radius:63% 37% 38% 62% / 55% 61% 39% 45%}
+  66%{transform:translate(-4vmax,7vmax) rotate(130deg) scale(.9);border-radius:35% 65% 52% 48% / 66% 34% 66% 34%}
+  100%{transform:translate(3vmax,-3vmax) rotate(200deg) scale(1.08);border-radius:58% 42% 30% 70% / 40% 62% 38% 60%}}
